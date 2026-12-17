@@ -40,6 +40,11 @@ jobs:
         id: get_branch
         shell: bash
         run: echo "branch=${GITHUB_HEAD_REF:-${GITHUB_REF#refs/heads/}}" >> $GITHUB_OUTPUT
+      # actions/checkout needs git; without it, it falls back to downloading a
+      # tarball and unpacking it with gzip, and this UBI OpenJDK image ships
+      # neither git nor gzip.
+      - name: Install git for checkout
+        run: microdnf install -y git
       - name: Checkout repository
         uses: actions/checkout@v4
       - name: Init
