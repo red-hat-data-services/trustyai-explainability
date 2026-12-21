@@ -25,7 +25,7 @@ RUN cd ./cachi2/output/deps/generic && \
     for file in *.zip; do unzip -d /root/ "$file"; done
 
 ###############################################################################
-FROM registry.redhat.io/ubi9/openjdk-17:latest@sha256:7e3b5fc8b042dbb13f06370460ba88320fb0965e149cbf06197d1625316e9d74 as runtime
+FROM registry.redhat.io/ubi9/openjdk-17:latest@sha256:943be579f9e89585f7f22d7dafbbfa431ada0c840c9c8ca06a59b17ce32926a0 as runtime
 ENV LANGUAGE='en_US:en'
 
 # Update libbrotli to 1.0.9-10.el9_8.1
